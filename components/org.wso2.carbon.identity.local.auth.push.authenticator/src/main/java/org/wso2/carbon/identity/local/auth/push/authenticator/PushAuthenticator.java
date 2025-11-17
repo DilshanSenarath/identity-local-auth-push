@@ -1536,6 +1536,11 @@ public class PushAuthenticator extends AbstractApplicationAuthenticator implemen
                                           Device device, PushAuthContext pushAuthContext, HttpServletRequest request)
             throws IdentityEventException {
 
+        if (LOG.isDebugEnabled()) {
+            LOG.debug("Triggering push notification event for user: " +
+                    AuthenticatorUtils.maskIfRequired(authenticatedUser.getUserName()));
+        }
+
         Map<String, Object> metaProperties = new HashMap<>();
 
         metaProperties.put(IdentityEventConstants.EventProperty.NOTIFICATION_CHANNEL,
