@@ -433,9 +433,11 @@ public class PushAuthenticator extends AbstractApplicationAuthenticator implemen
             try {
                 triggerNotificationEvent(context, authenticatedUserFromContext, device, pushAuthContext, request);
             } catch (IdentityEventException e) {
+                LOG.error("Error while triggering push notification event.", e);
                 pushAuthContextManager.clearContext(PUSH_AUTH_ID);
                 context.removeProperty(PUSH_AUTH_ID);
                 handleNotificationEventFailureScenario(request, response, context);
+                return;
             }
 
             if (scenario == RESEND_PUSH_NOTIFICATION) {
